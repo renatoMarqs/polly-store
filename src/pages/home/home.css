@@ -1,0 +1,204 @@
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 0 80px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.5), transparent 55%),
+    var(--bg-deep);
+}
+
+.hero-mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bloom {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+  animation: drift 16s ease-in-out infinite;
+}
+.bloom-a {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, transparent 70%);
+  animation-delay: 0s;
+}
+.bloom-b {
+  width: 320px;
+  height: 320px;
+  bottom: -100px;
+  left: -60px;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  animation-delay: -6s;
+  opacity: 0.3;
+}
+.bloom-c {
+  width: 260px;
+  height: 260px;
+  top: 30%;
+  left: 45%;
+  background: radial-gradient(circle, var(--magenta-bright) 0%, transparent 70%);
+  animation-delay: -11s;
+  opacity: 0.28;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -24px) scale(1.08); }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 1.04;
+  margin-top: 18px;
+  color: var(--ink);
+}
+.hero-title em {
+  font-style: italic;
+  background: linear-gradient(120deg, var(--magenta-deep), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-sub {
+  margin-top: 22px;
+  max-width: 540px;
+  font-size: 1.05rem;
+  color: rgba(42, 22, 32, 0.75);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin: 56px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.hero-stat dt {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--ink);
+}
+.hero-stat dd {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: rgba(42, 22, 32, 0.6);
+}
+
+/* ---------- Notas / diferenciais ---------- */
+.notes-section {
+  padding: 88px 0;
+  background: var(--bg-soft);
+}
+
+.section-title {
+  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+  margin-top: 14px;
+  max-width: 640px;
+  color: var(--ink);
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.note-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px 26px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.note-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--magenta);
+}
+.note-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--magenta-deep);
+  font-weight: 700;
+}
+.note-card h3 {
+  margin-top: 12px;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.note-card p {
+  margin-top: 10px;
+  font-size: 0.92rem;
+  color: rgba(42, 22, 32, 0.72);
+}
+
+/* ---------- Prévia das lojas ---------- */
+.stores-teaser {
+  padding: 88px 0;
+}
+.stores-teaser-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.stores-teaser-text {
+  margin-top: 18px;
+  color: rgba(42, 22, 32, 0.78);
+  line-height: 1.7;
+}
+.stores-teaser-inner .btn { margin-top: 26px; }
+
+.stores-badge {
+  flex-shrink: 0;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(circle, rgba(224, 21, 124, 0.14), transparent 70%);
+}
+.stores-badge span {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--magenta-deep);
+}
+.stores-badge small {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  max-width: 120px;
+  color: rgba(42, 22, 32, 0.7);
+}
+
+@media (max-width: 760px) {
+  .notes-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 26px; flex-wrap: wrap; }
+}

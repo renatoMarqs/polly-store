@@ -1,0 +1,127 @@
+/* Tokens de cor do site — agora com fundo rosa e detalhes escuros */
+:root {
+  --bg-deep: #fbe4ec;     /* fundo principal — rosa claro */
+  --bg-soft: #f6cfe0;     /* rosa um pouco mais forte, usado em seções alternadas */
+  --bg-card: #fffaf9;     /* fundo quase branco dos cards, pra destacar do fundo rosa */
+  --magenta: #e0157c;     /* rosa vibrante da marca — usado em botões e destaques */
+  --magenta-deep: #9c0f57; /* rosa escuro — usado em textos pequenos que precisam de contraste */
+  --magenta-bright: #ff4fa3; /* rosa claro — usado em gradientes decorativos */
+  --gold: #c9a15a;        /* dourado — só em detalhes decorativos (não em texto pequeno) */
+  --ink: #2a1620;         /* cor escura principal — usada no texto e nos botões "detalhe escuro" */
+  --ink-soft: #4a2436;    /* variação um pouco mais clara do escuro, usada em gradientes */
+  --cream: #fffaf9;       /* texto claro, usado em cima de fundos escuros (ex: botão principal) */
+  --line: rgba(42, 22, 32, 0.12); /* bordas/divisórias sutis sobre o fundo rosa */
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Manrope', sans-serif;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+}
+
+img { max-width: 100%; display: block; }
+
+::selection {
+  background: var(--magenta);
+  color: var(--cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--magenta);
+  outline-offset: 3px;
+}
+
+/* Texto pequeno acima dos títulos — usa magenta escuro (não dourado) pra ter contraste
+   suficiente em cima do fundo rosa claro */
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--magenta-deep);
+}
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+/* Botão principal agora é o "detalhe escuro" — fundo escuro, texto claro */
+.btn-primary {
+  background: linear-gradient(120deg, var(--ink), var(--ink-soft));
+  color: var(--cream);
+  box-shadow: 0 10px 30px -10px rgba(42, 22, 32, 0.4);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -8px rgba(42, 22, 32, 0.5);
+}
+
+/* Botão fantasma — contorno escuro sobre o fundo rosa */
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn-ghost:hover {
+  border-color: var(--magenta);
+  color: var(--magenta-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
